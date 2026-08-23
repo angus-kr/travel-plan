@@ -199,22 +199,28 @@ export default async function handler(req, res) {
         const { query } = args;
         const clientId = process.env.NAVER_CLIENT_ID;
         const clientSecret = process.env.NAVER_CLIENT_SECRET;
-        if (!clientId || !clientSecret) throw new Error("Credentials missing in Vercel environment");
-
-        const url = `https://openapi.naver.com/v1/search/local.json?query=${encodeURIComponent(query)}&display=10&sort=random`;
-        const response = await fetch(url, {
-          headers: { "X-Naver-Client-Id": clientId, "X-Naver-Client-Secret": clientSecret },
-        });
-        
-        if (!response.ok) throw new Error(`Naver API error: ${response.status}`);
-        
-        const data = await response.json();
-        const items = (data.items || []).map((item) => ({
-          title: item.title.replace(/<[^>]+>/g, ""),
-          address: item.address,
-          lng: parseInt(item.mapx, 10) / 1e7,
-          lat: parseInt(item.mapy, 10) / 1e7,
-        }));
+        let items;
+        if (clientId && clientSecret) {
+          const url = `https://openapi.naver.com/v1/search/local.json?query=${encodeURIComponent(query)}&display=10&sort=random`;
+          const response = await fetch(url, {
+            headers: { "X-Naver-Client-Id": clientId, "X-Naver-Client-Secret": clientSecret },
+          });
+          if (!response.ok) throw new Error(`Naver API error: ${response.status}`);
+          const data = await response.json();
+          items = (data.items || []).map((item) => ({
+            title: item.title.replace(/<[^>]+>/g, ""), address: item.address,
+            lng: parseInt(item.mapx, 10) / 1e7, lat: parseInt(item.mapy, 10) / 1e7,
+          }));
+        } else {
+          const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&q=${encodeURIComponent(query)}`;
+          const response = await fetch(url, { headers: { "User-Agent": "travel-angus-mcp/1.0" } });
+          if (!response.ok) throw new Error(`Place search error: ${response.status}`);
+          const data = await response.json();
+          items = data.map((item) => ({
+            title: item.name || item.display_name, address: item.display_name,
+            lng: Number(item.lon), lat: Number(item.lat),
+          }));
+        }
         toolResult = { content: [{ type: "text", text: JSON.stringify(items, null, 2) }] };
       } 
       else if (name === "create_travel_plan") {
