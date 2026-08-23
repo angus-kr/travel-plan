@@ -7,7 +7,8 @@
     "dev": "vite",
     "dev:vercel": "vercel dev",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:mcp": "node --test api/mcp.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.1",

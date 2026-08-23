@@ -1,6 +1,8 @@
 import { v4 as uuidv4 } from "uuid";
 import zlib from "zlib";
 
+const MCP_PROTOCOL_VERSION = "2025-06-18";
+
 // Core logic: Travel Plan Binary Encoding (Version 3)
 function uuidToBytes(uuid) {
   if (!uuid || uuid.length !== 36) return new Uint8Array(16);
@@ -127,7 +129,7 @@ export default async function handler(req, res) {
         jsonrpc: "2.0",
         id,
         result: {
-          protocolVersion: "2024-11-05",
+          protocolVersion: MCP_PROTOCOL_VERSION,
           capabilities: { tools: {} },
           serverInfo: { 
             name: "travel-plan-mcp", 
