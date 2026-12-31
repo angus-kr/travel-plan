@@ -1,0 +1,14 @@
+html:root{--yu-release:yu-1;--yu-ink:#181f34;--yu-cta:#3158c8;--yu-glass:rgba(255,255,255,0.54);--yu-edge:#ffffffcd;--yu-blur:38px;--yu-r:26px;--yu-shadow:0 10px 32px #35428f12,inset 0 1px 0 var(--yu-edge);--yu-bg:radial-gradient(ellipse 66% 62% at 3% 82%,#659eff89,transparent),radial-gradient(ellipse 52% 62% at 50% 74%,#9271fc60,transparent),radial-gradient(ellipse 63% 54% at 92% 54%,#f694be68,transparent),radial-gradient(ellipse 45% 46% at 86% 99%,#ffbd8682,transparent),linear-gradient(145deg,#eff5ff,#f8f6ff)}
+html body{background:var(--yu-bg) fixed!important;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.01em;text-rendering:optimizeLegibility}
+html body :is(button,input,select,textarea){font-family:inherit}
+html body :is(button,a,input,select,summary):focus-visible{outline:3px solid var(--yu-cta);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html body :is(button,a[role=button],input,select){transition:background-color 265ms cubic-bezier(.2,.8,.25,1),box-shadow .22s,scale .18s}html body button:active:not(:disabled){scale:.975}}
+@media(prefers-reduced-transparency:reduce){html:root{ --yu-blur:0px;--yu-glass:#f8f9ff}}
+@media print{html body{background:white!important}}
+html body :is(.lp-feature-card,.app-header,.modal-content,.itinerary-panel,.date-picker,.time-picker,.plan-selector,.search-bar){background:var(--yu-glass)!important;border-color:var(--yu-edge)!important;box-shadow:var(--yu-shadow)!important;border-radius:var(--yu-r)!important;-webkit-backdrop-filter:blur(var(--yu-blur)) saturate(135%);backdrop-filter:blur(var(--yu-blur)) saturate(135%)}
+
+html body .lp-hero-gradient{background:radial-gradient(ellipse at 78% 40%,#9271fc9c,transparent 60%),radial-gradient(ellipse at 18% 83%,#659eff89,transparent 60%),linear-gradient(128deg,#152346,#272e6a 55%,#6d3959)}
+html body .lp-root .lp-features,html body .app-layout{background:var(--yu-bg) fixed}
+html body .lp-badge,html body .lp-chip{background:#ffffff20;backdrop-filter:blur(var(--yu-blur))}
+html body .modal-content{--yu-glass:#ffffffe0}
+html body .btn-primary{border-radius:99px!important;background:#1b2946!important;color:#fff!important;font-weight:650}html body .modal-overlay{backdrop-filter:blur(12px)}
